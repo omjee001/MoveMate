@@ -76,7 +76,12 @@ function renderChecklist(destination, purpose, season, categories) {
     items.forEach((item, index) => {
       const li = document.createElement('li');
       const id = `${name}-${index}`;
-      li.innerHTML = `<label><input type="checkbox" id="${id}" /> ${item}</label>`;
+      const label = document.createElement('label');
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.id = id;
+      label.append(checkbox, ` ${item}`);
+      li.appendChild(label);
       list.appendChild(li);
     });
 
