@@ -1,8 +1,8 @@
 const form = document.getElementById('packing-form');
 const result = document.getElementById('result');
-const COLD_CLIMATE_DESTINATIONS = /canada|alaska|sweden|norway|iceland/;
-const HOT_CLIMATE_DESTINATIONS = /florida|dubai|singapore|thai|india/;
-const RAINY_DESTINATIONS = /rain|seattle|london|kerala|vancouver/;
+const COLD_CLIMATE_DESTINATIONS = /\b(canada|alaska|sweden|norway|iceland)\b/;
+const HOT_CLIMATE_DESTINATIONS = /\b(florida|dubai|singapore|thailand|thai|india)\b/;
+const RAINY_DESTINATIONS = /\b(rain|seattle|london|kerala|vancouver)\b/;
 
 function unique(items) {
   return [...new Set(items)];
@@ -18,9 +18,9 @@ function getSeason(monthNumber) {
 function buildChecklist({ destination, destinationType, purpose, month }) {
   const destinationText = destination.toLowerCase();
   const parts = month.split('-');
-  const monthNumber = Number(parts[1]);
-  const hasValidMonth = parts.length === 2 && Number.isInteger(monthNumber) && monthNumber >= 1 && monthNumber <= 12;
-  const safeMonthNumber = hasValidMonth ? monthNumber : 1;
+  const parsedMonth = parts.length === 2 ? Number(parts[1]) : Number.NaN;
+  const hasValidMonth = Number.isInteger(parsedMonth) && parsedMonth >= 1 && parsedMonth <= 12;
+  const safeMonthNumber = hasValidMonth ? parsedMonth : 1;
   const season = getSeason(safeMonthNumber);
 
   const categories = {
