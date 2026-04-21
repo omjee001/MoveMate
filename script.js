@@ -1,5 +1,8 @@
 const form = document.getElementById('packing-form');
 const result = document.getElementById('result');
+const COLD_CLIMATE_DESTINATIONS = /canada|alaska|sweden|norway|iceland/;
+const HOT_CLIMATE_DESTINATIONS = /florida|dubai|singapore|thai|india/;
+const RAINY_DESTINATIONS = /rain|seattle|london|kerala|vancouver/;
 
 function unique(items) {
   return [...new Set(items)];
@@ -14,8 +17,11 @@ function getSeason(monthNumber) {
 
 function buildChecklist({ destination, destinationType, purpose, month }) {
   const destinationText = destination.toLowerCase();
-  const monthNumber = Number(month.split('-')[1]);
-  const season = getSeason(monthNumber);
+  const parts = month.split('-');
+  const monthNumber = Number(parts[1]);
+  const hasValidMonth = parts.length === 2 && Number.isInteger(monthNumber) && monthNumber >= 1 && monthNumber <= 12;
+  const safeMonthNumber = hasValidMonth ? monthNumber : 1;
+  const season = getSeason(safeMonthNumber);
 
   const categories = {
     essentials: ['Toiletries', 'Medications', 'Reusable water bottle', 'Snacks'],
@@ -42,15 +48,15 @@ function buildChecklist({ destination, destinationType, purpose, month }) {
     categories.electronics.push('Camera');
   }
 
-  if (season === 'winter' || /canada|alaska|sweden|norway|iceland/.test(destinationText)) {
+  if (season === 'winter' || COLD_CLIMATE_DESTINATIONS.test(destinationText)) {
     categories.clothing.push('Winter jacket', 'Thermal wear', 'Gloves and beanie');
   }
 
-  if (season === 'summer' || /florida|dubai|singapore|thai|india/.test(destinationText)) {
+  if (season === 'summer' || HOT_CLIMATE_DESTINATIONS.test(destinationText)) {
     categories.clothing.push('Light cotton clothes', 'Sunscreen', 'Sunglasses');
   }
 
-  if (/rain|seattle|london|kerala|vancouver/.test(destinationText) || season === 'spring') {
+  if (RAINY_DESTINATIONS.test(destinationText) || season === 'spring') {
     categories.clothing.push('Raincoat/Umbrella', 'Waterproof footwear');
   }
 
