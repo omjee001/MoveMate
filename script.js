@@ -83,6 +83,7 @@ function renderChecklist(destination, purpose, season, categories) {
       const checkbox = document.createElement('input');
       checkbox.type = 'checkbox';
       checkbox.id = id;
+      label.htmlFor = id;
       label.append(checkbox, ` ${item}`);
       li.appendChild(label);
       list.appendChild(li);
