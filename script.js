@@ -62,7 +62,10 @@ function buildChecklist({ destination, destinationType, purpose, month }) {
 }
 
 function renderChecklist(destination, purpose, season, categories) {
-  result.innerHTML = `<h2>Checklist for ${destination} (${purpose}, ${season})</h2>`;
+  result.textContent = '';
+  const title = document.createElement('h2');
+  title.textContent = `Checklist for ${destination} (${purpose}, ${season})`;
+  result.appendChild(title);
 
   Object.entries(categories).forEach(([name, items]) => {
     const section = document.createElement('article');
