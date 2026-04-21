@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MoveMate - Packing Checklist</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <h1>MoveMate Packing Checklist</h1>
+      <p class="subtitle">Get a personalized checklist based on destination, purpose, and move month.</p>
+
+      <form id="packing-form" class="form">
+        <label for="destination">Destination (state or country)</label>
+        <input id="destination" name="destination" type="text" placeholder="e.g. California or Canada" required />
+
+        <label for="destinationType">Destination type</label>
+        <select id="destinationType" name="destinationType">
+          <option value="state">State</option>
+          <option value="country">Country</option>
+        </select>
+
+        <label for="purpose">Purpose</label>
+        <select id="purpose" name="purpose" required>
+          <option value="student">Student</option>
+          <option value="job">Job</option>
+          <option value="travel">Travel</option>
+        </select>
+
+        <label for="month">Move month</label>
+        <input id="month" name="month" type="month" required />
+
+        <button type="submit">Generate Checklist</button>
+      </form>
+
+      <section id="result" class="result" aria-live="polite"></section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
